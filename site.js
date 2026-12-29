@@ -70,17 +70,12 @@ let category = 'featured';
 let currentProject;
 let imageIndex = 0;
 
-function cover(project) {
-  if (project.gallery) return `<img loading="lazy" src="assets/projects/${project.gallery[0][0]}.png" alt="">`;
-  return icon(project.icon);
-}
-
 function galleryButton(project) {
   const count = project.gallery?.length;
   if (!count) return '';
-  const label = `Screenshots (${count})`;
+  const label = count === 1 ? 'View screenshot' : `View ${count} screenshots`;
   return `<button class="gallery-link" data-gallery="${project.id}" aria-haspopup="dialog"
-      aria-label="${label} · ${project.title}">${icon('images')}${label}</button>`;
+      title="${label}" aria-label="${label} · ${project.title}">${icon('images')}${count}</button>`;
 }
 
 function renderProjects() {
@@ -90,12 +85,16 @@ function renderProjects() {
   });
   grid.innerHTML = list.map(p => `
     <article class="card group-${p.group}">
-      <div class="cover ${p.color}">${cover(p)}${p.group === 'data' ? '' : galleryButton(p)}</div>
+      <div class="cover">
+        <img loading="lazy" decoding="async" width="960" height="540" src="assets/covers/${p.id}.webp" alt="">
+      </div>
       <div class="card-body">
         <h3><button data-id="${p.id}" aria-haspopup="dialog"><bdi>${p.title}</bdi>${icon('arrow-up-right','diagonal')}</button></h3>
         <p>${p.summary}</p>
-        <div class="tags">${p.tags.slice(0,3).map(tag => `<span dir="ltr">${tag}</span>`).join('')}</div>
-        ${p.group === 'data' ? galleryButton(p) : ''}
+        <div class="card-meta">
+          <div class="tags">${p.tags.slice(0,3).map(tag => `<span>${tag}</span>`).join('')}</div>
+          ${galleryButton(p)}
+        </div>
         ${p.group === 'odoo' && p.featured ? `<div class="product-links">${productLinks(p)}</div>` : ''}
       </div>
     </article>`).join('');

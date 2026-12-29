@@ -18,8 +18,9 @@ Run `python3 -m http.server 8000` from this folder, then open [localhost](http:/
 
 - Edit the introduction and contact information in `index.html` and the skills, experience and certifications in `site.js`.
 - Add projects to `projects.js`. Each stable project ID has a link at `#project/<id>`. Use `#tour/<id>/<number>` to open a specific screenshot. The first screenshot is number 1.
+- Use a widescreen illustration (960 × 540) in `assets/covers/<id>.webp` for each project card. The artwork is decorative and the project title identifies the card.
 - Store public demo images in `assets/projects/`. Gallery entries use the PNG filename without its extension, followed by a title and an optional explanation. Section indexes start at zero.
 
 ## Credits
 
-The site uses the Manrope font, Lucide and Tabler interface icons, and Python and PostgreSQL logos from Devicon. License notices are in [assets/licenses](assets/licenses). The Odoo and Power BI marks identify the tools used in my projects. All trademarks belong to their respective owners.
+The project covers were created with OpenAI image generation. The site uses the Manrope font, Lucide and Tabler interface icons, and Python and PostgreSQL logos from Devicon. License notices are in [assets/licenses](assets/licenses). The Odoo and Power BI marks identify the tools used in my projects. All trademarks belong to their respective owners.
