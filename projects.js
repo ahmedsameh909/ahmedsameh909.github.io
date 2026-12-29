@@ -17,6 +17,7 @@ const projects = [
     storeLabel: "Lens Pro on Odoo Apps",
     video: "https://www.youtube.com/watch?v=3j1Hk9PiqKQ",
     sections: {"Lens Pro": 0, "Free version": 5},
+    tint: "#b1abf3",
     gallery: [
       ["lens-pro-dashboard", "Lens Pro · Monthly sales by team", "Compare sales teams and see which customers and products account for the most revenue."],
       ["lens-pro-editor", "Lens Pro · Sales chart editor", "Group orders by month and stack the sales teams in a single column for each month."],
@@ -43,6 +44,7 @@ const projects = [
     store: "https://apps.odoo.com/apps/modules/smart_expiry_management",
     storeLabel: "Odoo Apps Store",
     video: "https://www.youtube.com/watch?v=iMFY4QxFikE",
+    tint: "#91d7c5",
     gallery: [
       ["overview", "Stock expiry review with demo inventory"],
       ["lot", "Comparing the same batch at two branches"],
@@ -63,6 +65,7 @@ const projects = [
     tags: ["Odoo 18", "PostgreSQL", "OWL", "Python"],
     url: "https://github.com/ahmedsameh909/enterprise-pulse-ai-odoo",
     sections: {"Dashboard": 0, "Sales": 8, "Order details": 12, "Customers": 18, "Stock & supply": 20, "Data sources": 30, "Mobile": 35},
+    tint: "#b7a2ee",
     gallery: [
       ["pulse-01-overview", "Business overview", "The cards summarize revenue, orders, gross profit and average order value. The chart compares consecutive periods, and the ring shows the share of orders by channel."],
       ["pulse-02-full-overview", "Full dashboard", "The dashboard brings together sales trends, leading products, inventory health, purchasing and fulfillment for the selected warehouse."],
@@ -109,36 +112,79 @@ const projects = [
     group: "odoo",
     title: "HR Automation",
     summary: "Collect applications through an API and sync candidate status with n8n workflows.",
-    detail: "The recruitment module brings external applications into Odoo and sends status changes through webhooks, so recruiters can track applicants in the same place.",
+    detail: "The recruitment module brings external applications into Odoo and sends status changes through webhooks, so recruiters can track applicants in the same place. These dashboards use Lens with sample records in Odoo 18.",
     tags: ["Odoo 18", "n8n", "Webhooks", "REST API"],
-    url: "https://github.com/ahmedsameh909/Hr_Automation"
+    url: "https://github.com/ahmedsameh909/Hr_Automation",
+    sections: {"Lens dashboards": 0, "Odoo screens": 4},
+    cover: "recruiting-applicants",
+    tint: "#9ab8e1",
+    gallery: [
+      ["recruiting-overview", "Recruitment overview", "Track monthly application volume and see how many candidates reached the shortlist or joined the team. · Lens on Odoo 18 · Sample data"],
+      ["recruiting-roles", "Hiring plans", "Compare planned openings across departments and check which hiring requests have budget approval. · Lens on Odoo 18 · Sample data"],
+      ["recruiting-profiles", "Applicant experience", "Compare experience across roles, then review language skills and preferred working arrangements. · Lens on Odoo 18 · Sample data"],
+      ["recruiting-scores", "Candidate evaluation", "See how average scores vary by position, application month and hiring stage. · Lens on Odoo 18 · Sample data"],
+      ["recruiting-applicants", "Applicants by hiring stage", "Odoo 18 · Sample records in the HR Automation module."],
+      ["recruiting-openings", "Job requisitions and budget approvals", "Odoo 18 · Sample records in the HR Automation module."]
+    ]
   },
   {
     id: "legal",
     group: "odoo",
     title: "Legal Management",
     summary: "Manage cases, hearing dates and contracts from one workspace in Odoo.",
-    detail: "Automatic case numbers keep records consistent. Guided forms handle common actions, and access rules separate responsibilities across the legal team.",
+    detail: "Automatic case numbers keep records consistent. Guided forms handle common actions, and access rules separate responsibilities across the legal team. These dashboards use Lens with sample records in Odoo 18.",
     tags: ["Odoo 18", "ORM", "QWeb"],
-    url: "https://github.com/ahmedsameh909/Legal-Management"
+    url: "https://github.com/ahmedsameh909/Legal-Management",
+    sections: {"Lens dashboards": 0, "Odoo screens": 4},
+    cover: "legal-overview",
+    tint: "#b3aadf",
+    gallery: [
+      ["legal-overview", "Legal operations", "Review the monthly hearing schedule alongside case status, court workload and active agreements. · Lens on Odoo 18 · Sample data"],
+      ["legal-claims", "Case portfolio", "Compare the total value of claims by court, client and case status. · Lens on Odoo 18 · Sample data"],
+      ["legal-hearings", "Hearing schedule", "Check upcoming hearings and compare attendance and postponements across the caseload. · Lens on Odoo 18 · Sample data"],
+      ["legal-contracts", "Legal agreements", "Review contract values by start month and agreement type, including the number set to renew automatically. · Lens on Odoo 18 · Sample data"],
+      ["legal-case-board", "Cases by litigation stage", "Odoo 18 · Sample records in the Legal Management module."],
+      ["legal-hearing-list", "Hearing dates and courtrooms", "Odoo 18 · Sample records in the Legal Management module."],
+      ["legal-contract-board", "Agreements by status", "Odoo 18 · Sample records in the Legal Management module."]
+    ]
   },
   {
     id: "real-estate",
     group: "odoo",
     title: "Real Estate Rentals",
     summary: "Link properties and rental units to tenant contracts, installments and printable leases.",
-    detail: "A rental contract generates its payment schedule automatically. Property managers can follow each unit through the rental cycle and print the lease as a PDF from Odoo.",
+    detail: "A rental contract generates its payment schedule automatically. Property managers can follow each unit through the rental cycle and print the lease as a PDF from Odoo. These dashboards use Lens with sample records in Odoo 18.",
     tags: ["Odoo", "QWeb PDF", "Python"],
-    url: "https://github.com/ahmedsameh909/real_estate_addon"
+    url: "https://github.com/ahmedsameh909/real_estate_addon",
+    sections: {"Lens dashboards": 0, "Odoo screens": 4},
+    cover: "real-estate-overview",
+    tint: "#89cec7",
+    gallery: [
+      ["real-estate-overview", "Rental portfolio", "Compare monthly rent due with unit occupancy and lease status across the portfolio. · Lens on Odoo 18 · Sample data"],
+      ["real-estate-units", "Properties and units", "Check vacancies and maintenance needs, then compare average rent across properties. · Lens on Odoo 18 · Sample data"],
+      ["real-estate-leases", "Lease agreements", "Spot months with many expiring leases and compare contract values by status. · Lens on Odoo 18 · Sample data"],
+      ["real-estate-payments", "Rental payments", "Separate paid, outstanding and overdue rent and identify the leases with the largest overdue balances. · Lens on Odoo 18 · Sample data"],
+      ["real-estate-unit-board", "Units by occupancy and maintenance status", "Odoo 18 · Sample records in the Real Estate Rentals module."],
+      ["real-estate-properties", "Buildings and owners", "Odoo 18 · Sample records in the Real Estate Rentals module."],
+      ["real-estate-contract-list", "Lease dates, rent and status", "Odoo 18 · Sample records in the Real Estate Rentals module."],
+      ["real-estate-installments", "Rental payment schedule", "Odoo 18 · Sample records in the Real Estate Rentals module."]
+    ]
   },
   {
     id: "apis",
     group: "odoo",
     title: "Odoo REST API Integration",
     summary: "Connect external tools to Odoo records through authenticated requests and input validation.",
-    detail: "The job application controller is a working example of how the API receives candidate data, checks the request and creates a record with the Odoo ORM.",
+    detail: "The job application controller is a working example of how the API receives candidate data, checks the request and creates a record with the Odoo ORM. This demo console shows the four requests and responses from a local Odoo 18 test run with fictional applicant data.",
     tags: ["REST API", "Python", "JSON"],
-    url: "https://github.com/ahmedsameh909/Hr_Automation/blob/main/controllers/job_application_api.py"
+    url: "https://github.com/ahmedsameh909/Hr_Automation/blob/main/controllers/job_application_api.py",
+    tint: "#9b9cdd",
+    gallery: [
+      ["apis-step-1", "Open a requisition", "POST /api/job_requisition/create · HTTP 200 · Local Odoo 18 test run."],
+      ["apis-step-2", "Approve the budget", "POST /api/job_requisition/update · HTTP 200 · Local Odoo 18 test run."],
+      ["apis-step-3", "Register an applicant", "POST /api/job_applicant/create · HTTP 200 · Local Odoo 18 test run."],
+      ["apis-step-4", "Shortlist the applicant", "POST /api/job_applicant/update · HTTP 200 · Local Odoo 18 test run."]
+    ]
   },
   {
     id: "whatsapp",
@@ -146,14 +192,21 @@ const projects = [
     title: "WhatsApp–Odoo Connector",
     status: "Project concept",
     summary: "A concept for taking customer orders in WhatsApp and passing confirmed details to Odoo.",
-    detail: "The proposed assistant answers product questions, collects the order and asks the customer to confirm before sending the details to the sales API.",
+    detail: "The proposed assistant answers product questions, collects the order and asks the customer to confirm before sending the details to the sales API. The four Lens dashboards show sample store orders, inventory and deliveries.",
     tags: ["Odoo 18", "AI agent", "WhatsApp"],
+    sections: {"Store screens": 0, "Lens dashboards": 5},
+    cover: "whatsapp-overview",
+    tint: "#86cbb7",
     gallery: [
       ["whatsapp-products", "Product catalog in Odoo"],
       ["whatsapp-orders", "Customer orders and their status"],
       ["whatsapp-order-cancelled-detail", "Cancelled order details"],
       ["whatsapp-order-delivered-detail", "Delivered order details"],
-      ["whatsapp-deliveries", "Delivery tracking"]
+      ["whatsapp-deliveries", "Delivery tracking"],
+      ["whatsapp-overview", "Store orders", "Follow orders from placement to delivery and see which products customers order in the largest quantities. · Lens on Odoo 18 · Sample data"],
+      ["whatsapp-products-stock", "Catalog stock", "Check available quantities by product, category and brand. · Lens on Odoo 18 · Sample data"],
+      ["whatsapp-dispatch", "Delivery performance", "Compare completed deliveries by courier and destination and check how many parcels are still in transit. · Lens on Odoo 18 · Sample data"],
+      ["whatsapp-demand", "Product demand", "Compare order frequency with unit volume and see which products are waiting to ship. · Lens on Odoo 18 · Sample data"]
     ]
   },
   {
@@ -164,6 +217,7 @@ const projects = [
     summary: "Explore sales trends, customer segments and product returns in Excel, then compare regional sales and profit in Power BI.",
     detail: "I used Power Query to clean the sales data and Power Pivot to connect it to customer, store and product tables. A separate Power BI report breaks down orders by year, product category and shipping method.",
     tags: ["Excel", "Power BI", "Power Query", "Power Pivot"],
+    tint: "#968ad0",
     gallery: [
       ["retail-sales", "Excel · Sales trends and customer income"],
       ["retail-demographics", "Excel · Customer demographics and top stores"],
@@ -181,6 +235,7 @@ const projects = [
     title: "Customer Churn Analytics",
     summary: "Measure customer retention with DAX and identify the segments losing the most customers.",
     tags: ["Power BI", "DAX", "Power Query"],
+    tint: "#f3ba9c",
     gallery: [
       ["churn-overview", "Churn rates and reasons for leaving"],
       ["churn-groups", "Customer groups and churn categories"],
@@ -199,6 +254,7 @@ const projects = [
     tags: ["Python", "XGBoost", "Streamlit", "Gemini"],
     url: "https://github.com/ahmedsameh909/Health-Care-Project",
     demo: "https://health-care-project-i3vmqwg32fnnchrct2q5kv.streamlit.app/",
+    tint: "#d694a2",
     gallery: [
       ["health-app", "Streamlit input form and AI assistant"],
       ["health-age", "Reported heart attacks by age group"],
@@ -214,8 +270,16 @@ const projects = [
     title: "Project Financial Analytics",
     summary: "A freelance Excel dashboard for comparing budgets, revenue and completion across client projects.",
     tags: ["Excel", "Financial analysis", "Reporting"],
+    sections: {"Original Excel report": 0, "Sample dashboards": 1},
+    detail: "The first image shows the original Excel workbook. Four additional dashboards use illustrative figures to explore the same metrics.",
+    cover: "finance-demo-1",
+    tint: "#9dbad4",
     gallery: [
-      ["finance-performance", "Project costs, payments, completion and outstanding revenue"]
+      ["finance-performance", "Project costs, payments, completion and outstanding revenue"],
+      ["finance-demo-1", "Budget and spending · Demo", "Illustrative data based on the measures in the Excel report."],
+      ["finance-demo-2", "Expense comparison · Demo", "Illustrative data based on the measures in the Excel report."],
+      ["finance-demo-3", "Client receipts and balances · Demo", "Illustrative data based on the measures in the Excel report."],
+      ["finance-demo-4", "Project completion · Demo", "Illustrative data based on the measures in the Excel report."]
     ]
   },
   {
@@ -224,8 +288,16 @@ const projects = [
     title: "Plant Operations",
     summary: "Track production yields, response times to alarms and utility consumption in an industrial KPI dashboard.",
     tags: ["Excel", "Manufacturing", "KPIs"],
+    sections: {"Original Excel report": 0, "Sample dashboards": 1},
+    detail: "The first image shows the original Excel workbook. Four additional dashboards use illustrative figures to explore the same metrics.",
+    cover: "plant-demo-1",
+    tint: "#82caba",
     gallery: [
-      ["plant-operations", "Production, alarm events and resource consumption"]
+      ["plant-operations", "Production, alarm events and resource consumption"],
+      ["plant-demo-1", "Production by plant · Demo", "Illustrative data based on the measures in the Excel report."],
+      ["plant-demo-2", "Alarm workload and response time · Demo", "Illustrative data based on the measures in the Excel report."],
+      ["plant-demo-3", "Daily utility usage · Demo", "Illustrative data based on the measures in the Excel report."],
+      ["plant-demo-4", "Consumption per tonne · Demo", "Illustrative data based on the measures in the Excel report."]
     ]
   },
   {
@@ -234,6 +306,8 @@ const projects = [
     title: "Atlas Labs HR Analytics",
     summary: "Compare workforce demographics, performance and attrition across four connected reports.",
     tags: ["Power BI", "DAX", "HR analytics"],
+    cover: "atlas-1",
+    tint: "#83c7b4",
     gallery: [
       ["atlas-dashboard-overview-and-details", "Report overview"],
       ["atlas-1", "Workforce metrics"],
@@ -248,10 +322,13 @@ const projects = [
     title: "Data Science Job Market",
     summary: "Explore over 9,500 job postings by role, employer, skills and experience level.",
     tags: ["Power BI", "DAX", "Data modeling"],
+    cover: "ds-job-market-jobs-copy",
+    tint: "#9eadf5",
     gallery: [
       ["ds-job-market-home", "Report navigation"],
       ["ds-job-market-jobs-copy", "Jobs overview"],
-      ["ds-job-market-skills", "Skills in demand"]
+      ["ds-job-market-skills", "Skills in demand"],
+      ["jobs-skills-summary", "Skill comparison across four roles", "An English summary of the Power BI report using the percentages shown in the skills table."]
     ]
   },
   {
@@ -263,6 +340,7 @@ const projects = [
     url: "https://github.com/ahmedsameh909/ahmedsameh909.github.io/tree/main/assets/originals/railway",
     label: "Original Power BI screenshots",
     tags: ["Power BI", "Time series", "Revenue"],
+    tint: "#9fbadb",
     gallery: [
       ["rail-summary-1", "Revenue and share by travel class"],
       ["rail-summary-2", "Fares and class revenue"],

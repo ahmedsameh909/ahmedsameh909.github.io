@@ -70,6 +70,17 @@ let category = 'featured';
 let currentProject;
 let imageIndex = 0;
 
+function projectCover(project) {
+  const file = project.cover || project.gallery[0][0];
+  const index = project.gallery.findIndex(image => image[0] === file);
+  const link = '#tour/' + project.id + (index ? '/' + (index + 1) : '');
+  return `<a href="${link}" class="cover" style="--tint-color:${project.tint}" aria-haspopup="dialog"
+      aria-label="Enlarge preview · ${project.title} · ${project.gallery[index][1]}">
+    <img loading="lazy" decoding="async" src="assets/covers/${file}.webp" alt="">
+    <span>${icon('zoom-in')}</span>
+  </a>`;
+}
+
 function galleryButton(project) {
   const count = project.gallery?.length;
   if (!count) return '';
@@ -85,9 +96,7 @@ function renderProjects() {
   });
   grid.innerHTML = list.map(p => `
     <article class="card group-${p.group}">
-      <div class="cover">
-        <img loading="lazy" decoding="async" width="960" height="540" src="assets/covers/${p.id}.webp" alt="">
-      </div>
+      ${projectCover(p)}
       <div class="card-body">
         <h3><button data-id="${p.id}" aria-haspopup="dialog"><bdi>${p.title}</bdi>${icon('arrow-up-right','diagonal')}</button></h3>
         <p>${p.summary}</p>
@@ -197,7 +206,8 @@ grid.addEventListener('click', event => {
   const gallery = event.target.closest('[data-gallery], a[href^="#tour/"]');
   if (gallery) {
     const id = gallery.dataset.gallery || gallery.hash.split('/')[1];
-    startTour(event, projects.find(p => p.id === id));
+    const slide = gallery.hash?.split('/')[2];
+    startTour(event, projects.find(p => p.id === id), slide ? Number(slide) - 1 : 0);
     return;
   }
   const card = event.target.closest('[data-id]');
