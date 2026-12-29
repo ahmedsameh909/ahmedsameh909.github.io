@@ -78,7 +78,7 @@ let currentProject;
 let imageIndex = 0;
 
 function cover(project) {
-  if (project.featured) return `<img src="assets/covers/${project.id}.svg" width="720" height="412" alt="">`;
+  if (project.featured && project.group === 'odoo') return `<img src="assets/covers/${project.id}.svg" width="720" height="412" alt="">`;
   if (project.gallery) return `<img loading="lazy" src="assets/projects/${project.gallery[0][0]}.png" alt="">`;
   return icon(project.icon);
 }
@@ -97,12 +97,13 @@ function renderProjects() {
     button.setAttribute('aria-pressed', button.dataset.filter === category);
   });
   grid.innerHTML = list.map(p => `
-    <article class="card">
-      <div class="cover ${p.color}">${cover(p)}${galleryButton(p)}</div>
+    <article class="card group-${p.group}">
+      <div class="cover ${p.color}">${cover(p)}${p.group === 'data' ? '' : galleryButton(p)}</div>
       <div class="card-body">
         <h3><button data-id="${p.id}" aria-haspopup="dialog"><bdi>${p.title}</bdi>${icon('arrow-up-right','diagonal')}</button></h3>
         <p>${localize(p.summary)}</p>
         <div class="tags">${p.tags.slice(0,3).map(tag => `<span dir="ltr">${tag}</span>`).join('')}</div>
+        ${p.group === 'data' ? galleryButton(p) : ''}
       </div>
     </article>`).join('');
   $('#more').innerHTML = category === 'all'
@@ -115,13 +116,16 @@ $('.filters').addEventListener('click', event => {
   const filter = event.target.closest('[data-filter]');
   if (filter) {
     category = filter.dataset.filter;
+    history.replaceState(null, '', category === 'data' ? '#data' : '#projects');
     renderProjects();
   }
 });
 $('#more').addEventListener('click', () => {
   category = category === 'all' ? 'featured' : 'all';
+  history.replaceState(null, '', '#projects');
   renderProjects();
-  const next = grid.querySelectorAll('[data-id]')[category === 'all' ? 3 : 0];
+  const firstNew = category === 'all' ? projects.findIndex(p => !p.featured) : 0;
+  const next = grid.querySelectorAll('[data-id]')[firstNew];
   next.focus({preventScroll:true});
   if (category === 'featured') $('#projects').scrollIntoView();
   else next.closest('article').scrollIntoView({block:'nearest'});
@@ -169,6 +173,13 @@ grid.addEventListener('click', event => {
 function followProjectLink() {
   const project = projects.find(p => location.hash === '#project/' + p.id);
   if (viewer.open) viewer.close();
+  if (location.hash === '#data' || (project?.group === 'data' && !history.state?.fromGrid)) {
+    if (category !== 'data') {
+      category = 'data';
+      renderProjects();
+    }
+    if (location.hash === '#data' && !modal.open) $('#projects').scrollIntoView({behavior:'instant'});
+  }
   if (project) {
     if (!modal.open || project !== currentProject) showProject(project);
   } else if (modal.open) {
@@ -181,7 +192,7 @@ modal.addEventListener('close', () => {
   if (history.state?.fromGrid) {
     history.back();
   } else {
-    history.replaceState(null, '', '#projects');
+    history.replaceState(null, '', currentProject.group === 'data' ? '#data' : '#projects');
     $('#projects').scrollIntoView({ behavior:'instant' });
   }
 });

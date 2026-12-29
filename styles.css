@@ -161,6 +161,13 @@ h3 {font-size:20px;letter-spacing:-.035em;font-weight:760;line-height:1.4}
 }
 .gallery-link .icon {width:17px;height:17px}
 .gallery-link:hover,.gallery-link:focus-visible {background:#5431c3}
+.card.group-data .cover {background:var(--subtle);border-bottom:1px solid var(--border)}
+.card.group-data .cover img {object-fit:contain;object-position:center;transform:none}
+.card.group-data .gallery-link {
+  position:relative;inset:auto;align-self:flex-start;font-size:14px;gap:8px;
+  padding:8px 2px 4px;color:var(--purple);background:none;box-shadow:none;border-radius:4px;
+}
+.card.group-data .gallery-link:hover {text-decoration:underline;text-underline-offset:4px}
 .violet {--start:#eee7ff;--end:#c5aeff;--fg:#7342ed}
 .mint {--start:#d0fff4;--end:#89d3c4;--fg:#008070}
 .blue {--start:#e2ecff;--end:#91bbff;--fg:#3155df}

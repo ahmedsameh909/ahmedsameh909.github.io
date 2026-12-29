@@ -1,6 +1,6 @@
 # Ahmed Sameh Abdelnaby
 
-[Portfolio](https://ahmedsameh909.github.io/) · [Lens Dashboard](https://ahmedsameh909.github.io/#project/lens) · [Smart Expiry Management](https://ahmedsameh909.github.io/#project/expiry) · [EnterprisePulse AI](https://ahmedsameh909.github.io/#project/pulse)
+[Portfolio](https://ahmedsameh909.github.io/) · [Data and AI projects](https://ahmedsameh909.github.io/#data) · [Lens Dashboard](https://ahmedsameh909.github.io/#project/lens) · [Smart Expiry Management](https://ahmedsameh909.github.io/#project/expiry) · [EnterprisePulse AI](https://ahmedsameh909.github.io/#project/pulse)
 
 My portfolio covers Odoo development, automation, data analysis and AI. It supports English and Arabic, including a right-to-left layout, and offers light and dark themes.
 

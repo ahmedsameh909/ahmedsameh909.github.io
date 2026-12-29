@@ -102,15 +102,67 @@ const projects = [
     ]
   },
   {
-    id: 'jobs', group: 'data', title: 'Data Science Job Market', icon: 'briefcase-business', color: 'blue',
-    summary: ['Explore over 9,500 job postings by role, employer, skills and experience level.',
-      'استكشف أكثر من ٩٥٠٠ إعلان وظيفة حسب المسمّى والشركة والمهارات والخبرة.'],
-    tags: ['Power BI', 'DAX', 'Data modeling'],
+    id: 'retail', group: 'data', featured: true, title: 'Retail Sales Intelligence', icon: 'shopping-bag', color: 'violet',
+    summary: ['Explore sales trends, customer segments and product returns in Excel, then compare regional sales and profit in Power BI.',
+      'استكشف اتجاهات المبيعات وشرائح العملاء ومرتجعات المنتجات في Excel، وقارن المبيعات والأرباح حسب المنطقة في Power BI.'],
+    detail: ['I used Power Query to clean the sales data and Power Pivot to connect it to customer, store and product tables. A separate Power BI report breaks down orders by year, product category and shipping method.',
+      'نظّفت بيانات المبيعات باستخدام Power Query وربطتها بجداول العملاء والمتاجر والمنتجات عبر Power Pivot. وفي تقرير مستقل على Power BI، حلّلت الطلبات حسب السنة وفئة المنتج وطريقة الشحن.'],
+    tags: ['Excel', 'Power BI', 'Power Query', 'Power Pivot'],
     gallery: [
-      ['ds-job-market-home', 'Report navigation', 'الصفحة الرئيسية للتقرير'],
-      ['ds-job-market-jobs-copy', 'Jobs overview', 'نظرة عامة على الوظائف'],
-      ['ds-job-market-skills', 'Skills in demand', 'المهارات المطلوبة'],
-      ['ds-job-market-description-analysis', 'Job description analysis', 'تحليل الوصف الوظيفي']
+      ['retail-sales', 'Excel · Sales trends and customer income', 'Excel · اتجاهات المبيعات ودخل العملاء'],
+      ['retail-demographics', 'Excel · Customer demographics and top stores', 'Excel · خصائص العملاء وأفضل المتاجر'],
+      ['retail-products', 'Excel · Product sales and returns', 'Excel · مبيعات المنتجات والمرتجعات'],
+      ['retail-powerbi-profit', 'Power BI · Sales, costs and profit', 'Power BI · المبيعات والتكاليف والأرباح'],
+      ['retail-powerbi-regions', 'Power BI · Regions and shipping methods', 'Power BI · المبيعات حسب المنطقة وطريقة الشحن'],
+      ['retail-powerbi-orders', 'Power BI · Orders by product category', 'Power BI · الطلبات حسب فئة المنتج']
+    ]
+  },
+  {
+    id: 'churn', group: 'data', featured: true, title: 'Customer Churn Analytics', icon: 'chart-pie', color: 'blue',
+    summary: ['Measure customer retention with DAX and identify the segments losing the most customers.',
+      'قياس الاحتفاظ بالعملاء باستخدام DAX وتحديد الشرائح الأعلى في معدلات فقد العملاء.'],
+    tags: ['Power BI', 'DAX', 'Power Query'],
+    gallery: [
+      ['churn-overview', 'Churn rates and reasons for leaving', 'معدلات فقد العملاء وأسباب المغادرة'],
+      ['churn-groups', 'Customer groups and churn categories', 'شرائح العملاء وفئات المغادرة'],
+      ['churn-plans', 'Calls, data usage and service plans', 'المكالمات واستهلاك البيانات والباقات'],
+      ['churn-payments', 'Payment methods and contract terms', 'طرق الدفع وأنواع العقود'],
+      ['churn-age', 'Churn by age group', 'معدلات فقد العملاء حسب الفئة العمرية']
+    ]
+  },
+  {
+    id: 'health', group: 'data', featured: true, title: 'Heart Attack Prediction', icon: 'heart-pulse', color: 'peach',
+    summary: ['A machine learning study using over 445,000 records, with a Streamlit interface and Gemini assistant.',
+      'مشروع تعلّم آلي باستخدام أكثر من ٤٤٥ ألف سجل، بواجهة Streamlit ومساعد Gemini.'],
+    detail: ['I prepared the features and balanced the training data using SMOTE before fitting an XGBoost classifier. The app demonstrates the model for educational use.',
+      'جهّزت خصائص البيانات ووازنت فئات التدريب باستخدام SMOTE قبل تدريب نموذج XGBoost. يعرض التطبيق النموذج لأغراض تعليمية.'],
+    tags: ['Python', 'XGBoost', 'Streamlit', 'Gemini'], url: github + 'Health-Care-Project',
+    demo: 'https://health-care-project-i3vmqwg32fnnchrct2q5kv.streamlit.app/',
+    gallery: [
+      ['health-app', 'Streamlit input form and AI assistant', 'واجهة التطبيق ومساعد الذكاء الاصطناعي'],
+      ['health-age', 'Reported heart attacks by age group', 'الحالات المُبلّغ عنها حسب الفئة العمرية'],
+      ['health-conditions', 'Health conditions across age groups', 'توزيع الحالات الصحية على الفئات العمرية'],
+      ['health-smoking', 'Reported heart attacks by smoking status', 'معدلات الحالات حسب حالة التدخين'],
+      ['health-map', 'Geographic distribution of reported cases', 'التوزيع الجغرافي للحالات المُبلّغ عنها'],
+      ['health-correlation', 'Correlation matrix for the model inputs', 'مصفوفة الارتباط بين متغيرات النموذج']
+    ]
+  },
+  {
+    id: 'finance', group: 'data', title: 'Project Financial Analytics', icon: 'chart-line', color: 'mint',
+    summary: ['A freelance Excel dashboard for comparing budgets, revenue and completion across client projects.',
+      'لوحة Excel لعميل مستقل لمقارنة الميزانيات والإيرادات ونسب الإنجاز عبر مشاريع متعددة.'],
+    tags: ['Excel', 'Financial analysis', 'Reporting'],
+    gallery: [
+      ['finance-performance', 'Project costs, payments, completion and outstanding revenue', 'تكاليف المشروعات والمدفوعات ونِسب الإنجاز والمستحقات']
+    ]
+  },
+  {
+    id: 'plant', group: 'data', title: 'Plant Operations', icon: 'factory', color: 'violet',
+    summary: ['Track production yields, response times to alarms and utility consumption in an industrial KPI dashboard.',
+      'متابعة عائد الإنتاج وزمن الاستجابة للإنذارات واستهلاك المرافق في لوحة مؤشرات صناعية.'],
+    tags: ['Excel', 'Manufacturing', 'KPIs'],
+    gallery: [
+      ['plant-operations', 'Production, alarm events and resource consumption', 'الإنتاج والإنذارات واستهلاك الموارد']
     ]
   },
   {
@@ -127,6 +179,18 @@ const projects = [
     ]
   },
   {
+    id: 'jobs', group: 'data', title: 'Data Science Job Market', icon: 'briefcase-business', color: 'blue',
+    summary: ['Explore over 9,500 job postings by role, employer, skills and experience level.',
+      'استكشف أكثر من ٩٥٠٠ إعلان وظيفة حسب المسمّى والشركة والمهارات والخبرة.'],
+    tags: ['Power BI', 'DAX', 'Data modeling'],
+    gallery: [
+      ['ds-job-market-home', 'Report navigation', 'الصفحة الرئيسية للتقرير'],
+      ['ds-job-market-jobs-copy', 'Jobs overview', 'نظرة عامة على الوظائف'],
+      ['ds-job-market-skills', 'Skills in demand', 'المهارات المطلوبة'],
+      ['ds-job-market-description-analysis', 'Job description analysis', 'تحليل الوصف الوظيفي']
+    ]
+  },
+  {
     id: 'railway', group: 'data', title: 'Indian Railway Bookings', icon: 'train-front', color: 'peach',
     summary: ['Break down rail bookings, cancellations and seasonal revenue by ticket class.',
       'حلّل حجوزات القطارات والإلغاءات وتغيّر الإيرادات الموسمية حسب درجة التذكرة.'],
@@ -139,38 +203,5 @@ const projects = [
       ['railway-5', 'Reserved tickets', 'التذاكر المحجوزة'],
       ['railway-6', 'Overall bookings', 'إجمالي الحجوزات']
     ]
-  },
-  {
-    id: 'health', group: 'data', title: 'Heart Attack Prediction', icon: 'heart-pulse', color: 'peach',
-    summary: ['A machine learning study using over 445,000 records, with a Streamlit interface and Gemini assistant.',
-      'مشروع تعلّم آلي باستخدام أكثر من ٤٤٥ ألف سجل، بواجهة Streamlit ومساعد Gemini.'],
-    detail: ['I prepared the features and balanced the training data using SMOTE before fitting an XGBoost classifier. The app demonstrates the model for educational use.',
-      'جهّزت خصائص البيانات ووازنت فئات التدريب باستخدام SMOTE قبل تدريب نموذج XGBoost. يعرض التطبيق النموذج لأغراض تعليمية.'],
-    tags: ['Python', 'XGBoost', 'Streamlit', 'Gemini'], url: github + 'Health-Care-Project',
-    demo: 'https://health-care-project-i3vmqwg32fnnchrct2q5kv.streamlit.app/'
-  },
-  {
-    id: 'retail', group: 'data', title: 'Retail Sales Intelligence', icon: 'shopping-bag', color: 'violet',
-    summary: ['Clean sales data in Power Query and connect tables in Power Pivot for interactive retail reports.',
-      'تنظيف بيانات المبيعات في Power Query وربط الجداول في Power Pivot لإعداد تقارير تفاعلية لتجارة التجزئة.'],
-    tags: ['Excel', 'Power Query', 'Power Pivot']
-  },
-  {
-    id: 'finance', group: 'data', title: 'Project Financial Analytics', icon: 'chart-line', color: 'mint',
-    summary: ['A freelance Excel dashboard for comparing budgets, revenue and completion across client projects.',
-      'لوحة Excel لعميل مستقل لمقارنة الميزانيات والإيرادات ونسب الإنجاز عبر مشاريع متعددة.'],
-    tags: ['Excel', 'Financial analysis', 'Reporting']
-  },
-  {
-    id: 'churn', group: 'data', title: 'Customer Churn Analytics', icon: 'chart-pie', color: 'blue',
-    summary: ['Measure customer retention with DAX and identify the segments losing the most customers.',
-      'قياس الاحتفاظ بالعملاء باستخدام DAX وتحديد الشرائح الأعلى في معدلات فقد العملاء.'],
-    tags: ['Power BI', 'DAX', 'Power Query']
-  },
-  {
-    id: 'plant', group: 'data', title: 'Plant Operations', icon: 'factory', color: 'violet',
-    summary: ['Track production yields, response times to alarms and utility consumption in an industrial KPI dashboard.',
-      'متابعة عائد الإنتاج وزمن الاستجابة للإنذارات واستهلاك المرافق في لوحة مؤشرات صناعية.'],
-    tags: ['Excel', 'Manufacturing', 'KPIs']
   }
 ];
