@@ -2,10 +2,7 @@
 
 const $ = (query) => document.querySelector(query);
 const root = document.documentElement;
-const arabic = () => root.lang === 'ar';
-const t = (en, ar) => arabic() ? ar : en;
-const localize = pair => t(...pair);
-const icon = (name, cls = '') => `<svg aria-hidden="true" class="icon ${cls}"><use href="assets/icons/ui.svg?v=2#${name}"/></svg>`;
+const icon = (name, cls = '') => `<svg aria-hidden="true" class="icon ${cls}"><use href="assets/icons/ui.svg?v=3#${name}"/></svg>`;
 const external = 'target="_blank" rel="noopener noreferrer"';
 
 function remember(key, value) {
@@ -13,38 +10,34 @@ function remember(key, value) {
 }
 
 const skillGroups = [
-  ['panels-top-left', ['Odoo development', 'تطوير أودو'], 'Odoo ORM, OWL, QWeb PDF, XML, Wizards, Controllers, Access rules'],
-  ['network', ['Automation & integration', 'الأتمتة والتكامل'], 'REST APIs, n8n, Webhooks, Telegram bots, JSON-RPC'],
-  ['code-xml', ['Programming', 'البرمجة'], 'Python, SQL, Java, R, OOP, Data structures'],
-  ['database', ['Databases', 'قواعد البيانات'], 'PostgreSQL, MySQL, Database design, Reporting views'],
-  ['brain-circuit', ['Data science & AI', 'علم البيانات والذكاء الاصطناعي'], 'Machine learning, Power BI, Excel, Matplotlib, Seaborn, Statistics'],
-  ['terminal', ['Development tools', 'أدوات التطوير'], 'Git, GitHub, Docker, Linux, WSL, Postman, Jupyter']
+  ['panels-top-left', 'Odoo development', 'Odoo ORM, OWL, QWeb PDF, XML, Wizards, Controllers, Access rules'],
+  ['network', 'Automation & integration', 'REST APIs, n8n, Webhooks, Telegram bots, JSON-RPC'],
+  ['code-xml', 'Programming', 'Python, SQL, Java, R, OOP, Data structures'],
+  ['database', 'Databases', 'PostgreSQL, MySQL, Database design, Reporting views'],
+  ['brain-circuit', 'Data science & AI', 'Machine learning, Power BI, Excel, Matplotlib, Seaborn, Statistics'],
+  ['terminal', 'Development tools', 'Git, GitHub, Docker, Linux, WSL, Postman, Jupyter']
 ];
 
 const experience = [
   [
-    ['Freelance Odoo & Data Developer', 'مطوّر أودو ومحلل بيانات مستقل'],
-    ['Mostaql & Khamsat', 'مستقل وخمسات'], ['2025 – Present', 'من ٢٠٢٥ حتى الآن'],
-    ['I build custom Odoo modules around client workflows and connect them to external tools through APIs.',
-      'أطوّر إضافات أودو تناسب إجراءات عمل العملاء وأربطها بأدواتهم الخارجية عبر واجهات برمجية.']
+    'Freelance Odoo & Data Developer',
+    'Mostaql & Khamsat', '2025 – Present',
+    'I build custom Odoo modules around client workflows and connect them to external tools through APIs.'
   ],
   [
-    ['Data Science Trainee', 'متدرب علم بيانات'],
-    ['Digital Egypt Pioneers Initiative (DEPI)', 'مبادرة رواد مصر الرقمية (DEPI)'], ['Jun – Dec 2025', 'يونيو – ديسمبر ٢٠٢٥'],
-    ['I analyzed datasets with Python and SQL, trained scikit-learn models and tracked over 50 experiments using MLflow and Hugging Face.',
-      'حلّلت البيانات باستخدام Python وSQL، ودرّبت نماذج scikit-learn وتابعت أكثر من ٥٠ تجربة باستخدام MLflow وHugging Face.']
+    'Data Science Trainee',
+    'Digital Egypt Pioneers Initiative (DEPI)', 'Jun – Dec 2025',
+    'I analyzed datasets with Python and SQL, trained scikit-learn models and tracked over 50 experiments using MLflow and Hugging Face.'
   ],
   [
-    ['Data Analytics Trainee', 'متدرب تحليل بيانات'],
-    ['National Telecommunication Institute (NTI)', 'المعهد القومي للاتصالات (NTI)'], ['Summer 2025', 'صيف ٢٠٢٥'],
-    ['I worked on five data projects using SQL, Python, Excel and Power BI, from preparing source data to designing interactive reports.',
-      'عملت على خمسة مشاريع باستخدام SQL وPython وExcel وPower BI، من تجهيز البيانات إلى تصميم التقارير التفاعلية.']
+    'Data Analytics Trainee',
+    'National Telecommunication Institute (NTI)', 'Summer 2025',
+    'I worked on five data projects using SQL, Python, Excel and Power BI, from preparing source data to designing interactive reports.'
   ],
   [
-    ['IT Trainee', 'متدرب تكنولوجيا المعلومات'],
-    ['Ezz Dekheila Steel Company', 'شركة عز الدخيلة للصلب'], ['Summer 2025', 'صيف ٢٠٢٥'],
-    ['I supported plant staff with hardware, software and network issues in an industrial environment.',
-      'ساعدت فريق المصنع في حل مشكلات الأجهزة والبرامج والشبكات داخل بيئة صناعية.']
+    'IT Trainee',
+    'Ezz Dekheila Steel Company', 'Summer 2025',
+    'I supported plant staff with hardware, software and network issues in an industrial environment.'
   ]
 ];
 
@@ -57,12 +50,12 @@ const certifications = [
 
 function renderProfile() {
   $('#skills-list').innerHTML = skillGroups.map(([symbol, title, skills]) =>
-    `<article><h3>${icon(symbol)}${localize(title)}</h3>
+    `<article><h3>${icon(symbol)}${title}</h3>
       <div class="tags">${skills.split(', ').map(skill => `<span dir="ltr">${skill}</span>`).join('')}</div>
     </article>`).join('');
   $('#jobs').innerHTML = experience.map(([role, organization, dates, detail]) =>
-    `<article><div><h3>${localize(role)}</h3><span>${localize(dates)}</span></div>
-      <strong>${localize(organization)}</strong><p>${localize(detail)}</p></article>`).join('');
+    `<article><div><h3>${role}</h3><span>${dates}</span></div>
+      <strong>${organization}</strong><p>${detail}</p></article>`).join('');
   $('#credentials').innerHTML = certifications.map(([name, issuer, link]) => {
     const label = `${icon('award')}<span dir="ltr"><strong>${name}</strong><small>${issuer}</small></span>`;
     return link ? `<a href="${link}" ${external}>${label}${icon('arrow-up-right','diagonal')}</a>` : `<div>${label}</div>`;
@@ -78,7 +71,6 @@ let currentProject;
 let imageIndex = 0;
 
 function cover(project) {
-  if (project.featured && project.group === 'odoo') return `<img src="assets/covers/${project.id}.svg" width="720" height="412" alt="">`;
   if (project.gallery) return `<img loading="lazy" src="assets/projects/${project.gallery[0][0]}.png" alt="">`;
   return icon(project.icon);
 }
@@ -86,7 +78,7 @@ function cover(project) {
 function galleryButton(project) {
   const count = project.gallery?.length;
   if (!count) return '';
-  const label = t(`View photos (${count})`, `عرض الصور (${count})`);
+  const label = `Screenshots (${count})`;
   return `<button class="gallery-link" data-gallery="${project.id}" aria-haspopup="dialog"
       aria-label="${label} · ${project.title}">${icon('images')}${label}</button>`;
 }
@@ -101,15 +93,16 @@ function renderProjects() {
       <div class="cover ${p.color}">${cover(p)}${p.group === 'data' ? '' : galleryButton(p)}</div>
       <div class="card-body">
         <h3><button data-id="${p.id}" aria-haspopup="dialog"><bdi>${p.title}</bdi>${icon('arrow-up-right','diagonal')}</button></h3>
-        <p>${localize(p.summary)}</p>
+        <p>${p.summary}</p>
         <div class="tags">${p.tags.slice(0,3).map(tag => `<span dir="ltr">${tag}</span>`).join('')}</div>
         ${p.group === 'data' ? galleryButton(p) : ''}
+        ${p.group === 'odoo' && p.featured ? `<div class="product-links">${productLinks(p)}</div>` : ''}
       </div>
     </article>`).join('');
   $('#more').innerHTML = category === 'all'
-    ? t('Show featured projects','عرض المشاريع الأبرز') + icon('minus')
-    : t('View all projects','عرض كل المشاريع') + ` (${projects.length})` + icon('plus');
-  $('#result').textContent = t(`${list.length} projects shown`,`عدد المشاريع المعروضة ${list.length}`);
+    ? 'Show featured projects' + icon('minus')
+    : 'View all projects' + ` (${projects.length})` + icon('plus');
+  $('#result').textContent = `${list.length} projects shown`;
 }
 
 $('.filters').addEventListener('click', event => {
@@ -131,36 +124,81 @@ $('#more').addEventListener('click', () => {
   else next.closest('article').scrollIntoView({block:'nearest'});
 });
 
+function productLinks(p, inDialog = false) {
+  if (!p.featured || p.group !== 'odoo') return '';
+  const store = p.store
+    ? `<a class="button primary" href="${p.store}" ${external}>${icon('store')}${p.storeLabel}${icon('arrow-up-right')}</a>`
+    : '';
+  const tour = p.video
+    ? `<a class="button outline" href="${p.video}" ${external} aria-label="Watch tour · ${p.title}">${icon('play')}Watch tour</a>`
+    : `<a class="button outline" href="#tour/${p.id}" aria-haspopup="dialog">${icon('images')}Dashboard tour</a>`;
+  const github = !inDialog && !p.store
+    ? `<a class="button primary" href="${p.url}" ${external}>${icon('github')}GitHub${icon('arrow-up-right')}</a>`
+    : '';
+  return store + github + tour;
+}
+
+function renderGallery(start = 0) {
+  const {gallery, sections} = currentProject;
+  const end = Object.values(sections || {}).find(index => index > start) ?? gallery.length;
+  modal.querySelectorAll('[data-section]').forEach(button => {
+    button.setAttribute('aria-pressed', Number(button.dataset.section) === start);
+  });
+  $('.gallery').innerHTML = gallery.slice(start, end).map(([file, caption], i) =>
+    `<button class="thumb" data-index="${start + i}" aria-label="Enlarge · ${caption}">
+      <img loading="lazy" alt="" src="assets/projects/${file}.png">
+      <span>${caption}${icon('zoom-in')}</span></button>`).join('');
+}
+
 function showProject(p) {
   currentProject = p;
   const email = p.url?.startsWith('mailto:');
-  const cta = p.label ? localize(p.label) : t('View on GitHub','عرض على GitHub');
+  const cta = p.label || 'View on GitHub';
   $('#project-title').textContent = p.title;
-  const gallery = (p.gallery || []).map(([file, en, ar], i) =>
-    `<button class="thumb" data-index="${i}" aria-label="${t('Enlarge','تكبير')} · ${t(en,ar)}">
-      <img alt="" src="assets/projects/${file}.png">
-      <span>${t(en,ar)}${icon('zoom-in')}</span></button>`).join('');
+  const chapters = p.sections ? `<div class="chapters" role="group" aria-label="Screenshot categories">
+    ${Object.entries(p.sections).map(([name, start]) =>
+      `<button data-section="${start}">${name}</button>`).join('')}
+    </div>` : '';
   $('.dialog-body').innerHTML = `
-    ${p.status ? `<strong class="status">${localize(p.status)}</strong>` : ''}
-    <p>${localize(p.summary)}</p>
-    ${p.detail ? `<p>${localize(p.detail)}</p>` : ''}
-    <div class="tags">${p.tags.map(tag => `<span dir="ltr">${tag}</span>`).join('')}</div>
+    ${p.status ? `<strong class="status">${p.status}</strong>` : ''}
+    <p>${p.summary}</p>
+    ${p.detail ? `<p>${p.detail}</p>` : ''}
+    <div class="tags">${p.tags.map(tag => `<span>${tag}</span>`).join('')}</div>
     <div class="actions">
-      ${p.url ? `<a class="button primary" href="${p.url}" ${email ? '' : external}>${icon(email ? 'mail':'github')}${cta}</a>` : ''}
-      ${p.demo ? `<a class="button outline" href="${p.demo}" ${external}>${t('Open app','فتح التطبيق')}${icon('arrow-up-right','diagonal')}</a>` : ''}
-      ${!p.url && !gallery ? `<a class="button primary" href="mailto:Ahmedsameh90908@gmail.com?subject=${encodeURIComponent(p.title)}">${icon('mail')}${t('Ask about this project','استفسر عن المشروع')}</a>` : ''}
+      ${productLinks(p, true)}
+      ${p.url ? `<a class="button ${p.store ? 'outline' : 'primary'}" href="${p.url}" ${email ? '' : external}>${icon(email ? 'mail':'github')}${cta}</a>` : ''}
+      ${p.demo ? `<a class="button outline" href="${p.demo}" ${external}>Open app${icon('arrow-up-right','diagonal')}</a>` : ''}
+      ${!p.url && !p.gallery ? `<a class="button primary" href="mailto:Ahmedsameh90908@gmail.com?subject=${encodeURIComponent(p.title)}">${icon('mail')}Ask about this project</a>` : ''}
     </div>
-    ${gallery ? `<div class="gallery">${gallery}</div>` : ''}`;
+    ${chapters}
+    ${p.gallery ? '<div class="gallery"></div>' : ''}`;
+  if (p.gallery) renderGallery();
   modal.showModal();
   modal.scrollTop = 0;
 }
 
+function openTour(p, index) {
+  currentProject = p;
+  const select = $('#jump');
+  select.hidden = !p.sections;
+  select.innerHTML = Object.entries(p.sections || {}).map(([name, start]) =>
+    `<option value="${start}">${name}</option>`).join('');
+  viewer.showModal();
+  showImage(index);
+}
+
+function startTour(event, p, index = 0) {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  history.pushState({fromPortfolio:true}, '', '#tour/' + p.id);
+  openTour(p, index);
+}
+
 grid.addEventListener('click', event => {
-  const gallery = event.target.closest('[data-gallery]');
+  const gallery = event.target.closest('[data-gallery], a[href^="#tour/"]');
   if (gallery) {
-    currentProject = projects.find(p => p.id === gallery.dataset.gallery);
-    viewer.showModal();
-    showImage(0);
+    const id = gallery.dataset.gallery || gallery.hash.split('/')[1];
+    startTour(event, projects.find(p => p.id === id));
     return;
   }
   const card = event.target.closest('[data-id]');
@@ -169,8 +207,16 @@ grid.addEventListener('click', event => {
   showProject(projects.find(p => p.id === card.dataset.id));
 });
 
-// Shared project links and the browser Back button work on a static Pages site.
+// A shared screenshot URL also works when opened directly on GitHub Pages.
 function followProjectLink() {
+  const [, id, slide] = location.hash.split('/');
+  const tour = location.hash.startsWith('#tour/') && projects.find(p => p.id === id && p.gallery);
+  if (tour) {
+    if (modal.open && currentProject !== tour) modal.close();
+    const index = Number(slide) - 1;
+    openTour(tour, tour.gallery[index] ? index : 0);
+    return;
+  }
   const project = projects.find(p => location.hash === '#project/' + p.id);
   if (viewer.open) viewer.close();
   if (location.hash === '#data' || (project?.group === 'data' && !history.state?.fromGrid)) {
@@ -196,34 +242,47 @@ modal.addEventListener('close', () => {
     $('#projects').scrollIntoView({ behavior:'instant' });
   }
 });
+viewer.addEventListener('close', () => {
+  if (viewer.open || !location.hash.startsWith('#tour/')) return;
+  if (history.state?.fromPortfolio) {
+    history.back();
+  } else {
+    history.replaceState(null, '', '#project/' + currentProject.id);
+    followProjectLink();
+  }
+});
 
 function showImage(index) {
-  const images = currentProject.gallery;
-  imageIndex = (index + images.length) % images.length;
-  const [name, en, ar] = images[imageIndex];
+  const {gallery, sections, id} = currentProject;
+  imageIndex = (index + gallery.length) % gallery.length;
+  const [name, caption, description] = gallery[imageIndex];
+  const hash = '#tour/' + id + (imageIndex ? '/' + (imageIndex + 1) : '');
+  history.replaceState(history.state, '', hash);
+  if (sections) $('#jump').value = Object.values(sections).findLast(start => start <= imageIndex);
   galleryImage.classList.remove('zoom');
   galleryImage.src = `assets/projects/${name}.png`;
-  galleryImage.alt = t(en,ar);
-  $('#caption').textContent = t(en,ar) + `  (\u2066${imageIndex + 1} / ${images.length}\u2069)`;
-  viewer.querySelector('.controls').innerHTML = `
-    <button class="icon-button" data-step="-1" aria-label="${t('Previous image','الصورة السابقة')}" ${images.length === 1 ? 'hidden' : ''}>${icon('chevron-left')}</button>
-    <button class="icon-button" id="zoom" aria-label="${t('Toggle zoom','تغيير التكبير')}" aria-pressed="false">${icon('zoom-in')}</button>
-    <button class="icon-button" data-step="1" aria-label="${t('Next image','الصورة التالية')}" ${images.length === 1 ? 'hidden' : ''}>${icon('chevron-right')}</button>`;
+  galleryImage.alt = caption;
+  $('#caption').textContent = `${caption}  (${imageIndex + 1} / ${gallery.length})`;
+  $('#description').textContent = description || '';
+  $('#zoom').innerHTML = icon('zoom-in');
+  $('#zoom').setAttribute('aria-pressed', 'false');
+  viewer.querySelectorAll('[data-step]').forEach(button => button.hidden = gallery.length === 1);
   $('.image-view').scrollTo(0,0);
 }
 
+$('#jump').onchange = event => showImage(Number(event.target.value));
 modal.addEventListener('click', event => {
+  const section = event.target.closest('[data-section]');
+  if (section) renderGallery(Number(section.dataset.section));
   const thumb = event.target.closest('[data-index]');
-  if (thumb) {
-    viewer.showModal();
-    showImage(Number(thumb.dataset.index));
+  if (thumb || event.target.closest('a[href^="#tour/"]')) {
+    startTour(event, currentProject, Number(thumb?.dataset.index || 0));
   }
 });
 viewer.addEventListener('click', event => {
   const step = event.target.closest('[data-step]')?.dataset.step;
   if (step) {
     showImage(imageIndex + Number(step));
-    viewer.querySelector(`[data-step="${step}"]`).focus();
   }
   if (event.target === galleryImage || event.target.closest('#zoom')) {
     const zoomed = galleryImage.classList.toggle('zoom');
@@ -244,7 +303,7 @@ imageView.addEventListener('touchend', event => {
 }, { passive:true });
 viewer.addEventListener('keydown', event => {
   const step = {ArrowLeft:-1, ArrowRight:1}[event.key];
-  if (!step) return;
+  if (!step || event.target === $('#jump')) return;
   event.preventDefault();
   showImage(imageIndex + step);
 });
@@ -296,7 +355,7 @@ window.addEventListener('scroll',markCurrentSection,{passive:true});
 function updateTheme() {
   const dark = root.dataset.theme === 'dark';
   $('#theme').innerHTML = icon(dark ? 'sun' : 'moon');
-  $('#theme').setAttribute('aria-label',dark ? t('Light mode','المظهر الفاتح') : t('Dark mode','المظهر الداكن'));
+  $('#theme').setAttribute('aria-label',dark ? 'Light mode' : 'Dark mode');
   $('meta[name="theme-color"]').content = dark ? '#14141d' : '#ffffff';
 }
 $('#theme').onclick = () => {
@@ -312,39 +371,20 @@ copy.onclick = async () => {
   try {
     await navigator.clipboard.writeText('Ahmedsameh90908@gmail.com');
     copy.innerHTML = icon('check');
-    $('#copy-status').textContent = t('Copied','تم النسخ');
+    $('#copy-status').textContent = 'Copied';
   } catch {
     const range = document.createRange();
     range.selectNodeContents($('.contact-links bdi'));
     getSelection().removeAllRanges();
     getSelection().addRange(range);
-    $('#copy-status').textContent = t('Email selected','تم تحديد البريد');
+    $('#copy-status').textContent = 'Email selected';
   }
   timeout = setTimeout(() => {copy.innerHTML = icon('copy'); $('#copy-status').textContent = '';}, 2400);
 };
 
-function render() {
-  document.querySelectorAll('[data-ar]').forEach(element => {
-    element.dataset.en ??= element.textContent;
-    element.textContent = t(element.dataset.en,element.dataset.ar);
-  });
-  $('#language').lang = t('ar','en');
-  menu.setAttribute('aria-label', t('Menu','القائمة'));
-  nav.setAttribute('aria-label', t('Main navigation','التنقل الرئيسي'));
-  $('.filters').setAttribute('aria-label',t('Filter projects','تصفية المشاريع'));
-  copy.setAttribute('aria-label',t('Copy email','نسخ البريد الإلكتروني'));
-  document.querySelectorAll('.close').forEach(button => button.setAttribute('aria-label',t('Close','إغلاق')));
-  updateTheme();
-  renderProjects();
-  renderProfile();
-  markCurrentSection();
-}
-$('#language').onclick = () => {
-  root.lang = t('ar','en');
-  root.dir = t('ltr','rtl');
-  remember('language',root.lang);
-  render();
-};
 $('#year').textContent = new Date().getFullYear();
-render();
+updateTheme();
+renderProjects();
+renderProfile();
+markCurrentSection();
 followProjectLink();
