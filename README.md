@@ -4,6 +4,8 @@
 
 My portfolio covers Odoo development, automation, data analysis and AI. The site is in English and offers light and dark themes.
 
+Download a one-page PDF for [Odoo development](https://ahmedsameh909.github.io/assets/Ahmed_Sameh_Odoo_Developer_CV.pdf?v=2) or [data analytics and machine learning](https://ahmedsameh909.github.io/assets/Ahmed_Sameh_AI_Data_CV.pdf).
+
 ## Odoo projects
 
 - [Lens Pro on Odoo Apps](https://apps.odoo.com/apps/modules/lens_dashboard_pro) · [Watch the tutorial](https://www.youtube.com/watch?v=3j1Hk9PiqKQ) · [Free version on GitHub](https://github.com/ahmedsameh909/Lens-DashBoard)

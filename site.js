@@ -316,7 +316,10 @@ viewer.addEventListener('keydown', event => {
   event.preventDefault();
   showImage(imageIndex + step);
 });
-for (const dialog of [viewer,modal]) {
+const cvDialog = $('#cv-dialog');
+$('#choose-cv').hidden = false;
+$('#choose-cv').onclick = () => cvDialog.showModal();
+for (const dialog of [viewer,modal,cvDialog]) {
   dialog.querySelector('.close').onclick = () => dialog.close();
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;

@@ -238,7 +238,7 @@ footer a {gap:7px}
 footer a:hover, footer a:hover span {color:var(--purple)}
 footer .icon {width:16px}
 
-/* Project details and full-screen image viewer */
+/* CVs, project details and full-screen image viewer */
 html:has(dialog[open]) {overflow:hidden}
 dialog {border:0;border-radius:24px;background:var(--paper);color:var(--ink);padding:0;max-width:min(760px,94vw);width:100%;max-height:90dvh;overscroll-behavior:contain}
 dialog::backdrop {background:#101022a8;backdrop-filter:blur(5px)}
@@ -247,6 +247,14 @@ dialog::backdrop {background:#101022a8;backdrop-filter:blur(5px)}
 .dialog-top {position:sticky;z-index:2;top:0;background:var(--paper);padding:22px 28px;border-bottom:1px solid var(--border)}
 .dialog-top h2 {font-size:clamp(21px,4vw,29px);letter-spacing:-.035em}
 .dialog-top button {background:var(--subtle)}
+#cv-dialog {max-width:min(534px,94vw)}
+#cv-dialog p {font-size:14px;color:var(--soft);margin-top:4px}
+.cv-option {display:flex;gap:26px;align-items:center;margin:0 28px;padding:23px 0}
+.cv-option + .cv-option {border-top:1px solid var(--border)}
+.cv-option img {width:99px;height:auto;border-radius:5px;border:1px solid var(--line);box-shadow:0 4px 13px #17113419}
+.cv-option .actions {margin:16px 0 0;gap:10px}
+.cv-option .button {padding:0 14px;height:43px;gap:7px;font-size:14px}
+.cv-option .icon {width:17px;height:17px}
 .dialog-body {padding:26px 28px 30px;display:grid;gap:16px}
 .dialog-body p {color:var(--soft)}
 .dialog-body p:first-of-type {color:var(--ink);font-size:18px;font-weight:650}
@@ -377,6 +385,11 @@ img[src$="/whatsapp-order-cancelled-detail.png"] {clip-path:inset(9.4% 0 5.75%);
   .contact-links div, .contact-links a {gap:8px}
 }
 @media(max-width:520px) {
+  .cv-option {gap:14px;margin-inline:18px;padding-block:20px}
+  .cv-option img {width:67px}
+  .cv-option .actions {margin-top:12px;gap:6px}
+  .cv-option .button {font-size:13px;padding:0 9px;gap:4px}
+  #cv-dialog p {font-size:13px}
   .talk {display:none}
   nav .contact-mobile {display:block}
   .brand {font-size:17px}
@@ -386,6 +399,9 @@ img[src$="/whatsapp-order-cancelled-detail.png"] {clip-path:inset(9.4% 0 5.75%);
   .intro {width:100%}
 }
 @media(min-width:521px) {.contact-mobile {display:none}}
+@media(max-width:385px) {
+  .cv-option img {display:none}
+}
 @media(max-width:370px) {
   .tools .icon-button {width:34px}
   .intro .actions {gap:7px}
