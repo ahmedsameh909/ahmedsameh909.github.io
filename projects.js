@@ -15,6 +15,7 @@ const projects = [
       ['editor-ar', 'Previewing monthly sales in the chart editor', 'معاينة المبيعات الشهرية في محرر الرسم'],
       ['sources-en', 'Searching the available data sources', 'البحث في مصادر البيانات المتاحة'],
       ['fields-en', 'Field names and data types', 'أسماء الحقول وأنواع البيانات'],
+      ['fields-ar', 'Finding sales order fields in Arabic', 'البحث في حقول أوامر البيع بالعربية'],
       ['finance-ar', 'Finance dashboard', 'لوحة المالية']
     ]
   },
@@ -30,6 +31,7 @@ const projects = [
     label: ['Request a demo', 'اطلب عرضًا تجريبيًا'],
     gallery: [
       ['overview', 'Stock expiry review with demo inventory', 'مراجعة صلاحية مخزون تجريبي'],
+      ['lot', 'Comparing the same batch at two branches', 'مقارنة رصيد نفس الدفعة في فرعين'],
       ['forecast', 'Demand and remaining units by lot', 'الطلب والكميات المتبقية لكل دفعة'],
       ['reserve', 'Reviewing a transfer decision', 'مراجعة قرار نقل المخزون'],
       ['markdown', 'Markdown review', 'مراجعة مقترح الخصم'],
@@ -84,14 +86,20 @@ const projects = [
     tags: ['REST API', 'Python', 'JSON'], url: github + 'Hr_Automation/blob/main/controllers/job_application_api.py'
   },
   {
-    id: 'whatsapp', group: 'odoo', title: 'WhatsApp & Odoo', icon: 'messages-square', color: 'mint',
+    id: 'whatsapp', group: 'odoo', title: 'WhatsApp–Odoo Connector', icon: 'messages-square', color: 'mint',
     status: ['Project concept', 'فكرة مشروع'],
     summary: ['A concept for taking customer orders in WhatsApp and passing confirmed details to Odoo.',
       'تصوّر لاستقبال طلبات العملاء على واتساب وإرسال تفاصيلها إلى أودو بعد التأكيد.'],
     detail: ['The proposed assistant answers product questions, collects the order and asks the customer to confirm before sending the details to the sales API.',
       'يجيب المساعد المقترح عن أسئلة المنتجات، ويجمع تفاصيل الطلب، ثم يطلب تأكيد العميل قبل إرسال البيانات إلى واجهة المبيعات.'],
     tags: ['Odoo 18', 'AI agent', 'WhatsApp'],
-    gallery: [['whatsapp-products', 'Product catalog in Odoo', 'كتالوج المنتجات في أودو']]
+    gallery: [
+      ['whatsapp-products', 'Product catalog in Odoo', 'كتالوج المنتجات في أودو'],
+      ['whatsapp-orders', 'Customer orders and their status', 'قائمة الطلبات وحالة كل طلب'],
+      ['whatsapp-order-cancelled-detail', 'Cancelled order details', 'تفاصيل طلب ملغي'],
+      ['whatsapp-order-delivered-detail', 'Delivered order details', 'تفاصيل طلب تم تسليمه'],
+      ['whatsapp-deliveries', 'Delivery tracking', 'متابعة عمليات التوصيل']
+    ]
   },
   {
     id: 'jobs', group: 'data', title: 'Data Science Job Market', icon: 'briefcase-business', color: 'blue',

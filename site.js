@@ -5,7 +5,7 @@ const root = document.documentElement;
 const arabic = () => root.lang === 'ar';
 const t = (en, ar) => arabic() ? ar : en;
 const localize = pair => t(...pair);
-const icon = (name, cls = '') => `<svg aria-hidden="true" class="icon ${cls}"><use href="assets/icons/ui.svg#${name}"/></svg>`;
+const icon = (name, cls = '') => `<svg aria-hidden="true" class="icon ${cls}"><use href="assets/icons/ui.svg?v=2#${name}"/></svg>`;
 const external = 'target="_blank" rel="noopener noreferrer"';
 
 function remember(key, value) {
@@ -83,6 +83,14 @@ function cover(project) {
   return icon(project.icon);
 }
 
+function galleryButton(project) {
+  const count = project.gallery?.length;
+  if (!count) return '';
+  const label = t(`View photos (${count})`, `عرض الصور (${count})`);
+  return `<button class="gallery-link" data-gallery="${project.id}" aria-haspopup="dialog"
+      aria-label="${label} · ${project.title}">${icon('images')}${label}</button>`;
+}
+
 function renderProjects() {
   const list = projects.filter(p => category === 'all' || (category === 'featured' ? p.featured : p.group === category));
   document.querySelectorAll('[data-filter]').forEach(button => {
@@ -90,7 +98,7 @@ function renderProjects() {
   });
   grid.innerHTML = list.map(p => `
     <article class="card">
-      <div class="cover ${p.color}" aria-hidden="true">${cover(p)}</div>
+      <div class="cover ${p.color}">${cover(p)}${galleryButton(p)}</div>
       <div class="card-body">
         <h3><button data-id="${p.id}" aria-haspopup="dialog"><bdi>${p.title}</bdi>${icon('arrow-up-right','diagonal')}</button></h3>
         <p>${localize(p.summary)}</p>
@@ -113,7 +121,7 @@ $('.filters').addEventListener('click', event => {
 $('#more').addEventListener('click', () => {
   category = category === 'all' ? 'featured' : 'all';
   renderProjects();
-  const next = grid.querySelectorAll('button')[category === 'all' ? 3 : 0];
+  const next = grid.querySelectorAll('[data-id]')[category === 'all' ? 3 : 0];
   next.focus({preventScroll:true});
   if (category === 'featured') $('#projects').scrollIntoView();
   else next.closest('article').scrollIntoView({block:'nearest'});
@@ -126,7 +134,8 @@ function showProject(p) {
   $('#project-title').textContent = p.title;
   const gallery = (p.gallery || []).map(([file, en, ar], i) =>
     `<button class="thumb" data-index="${i}" aria-label="${t('Enlarge','تكبير')} · ${t(en,ar)}">
-      <img alt="" src="assets/projects/${file}.png">${icon('zoom-in')}</button>`).join('');
+      <img alt="" src="assets/projects/${file}.png">
+      <span>${t(en,ar)}${icon('zoom-in')}</span></button>`).join('');
   $('.dialog-body').innerHTML = `
     ${p.status ? `<strong class="status">${localize(p.status)}</strong>` : ''}
     <p>${localize(p.summary)}</p>
@@ -143,6 +152,13 @@ function showProject(p) {
 }
 
 grid.addEventListener('click', event => {
+  const gallery = event.target.closest('[data-gallery]');
+  if (gallery) {
+    currentProject = projects.find(p => p.id === gallery.dataset.gallery);
+    viewer.showModal();
+    showImage(0);
+    return;
+  }
   const card = event.target.closest('[data-id]');
   if (!card) return;
   history.pushState({fromGrid:true}, '', '#project/' + card.dataset.id);
